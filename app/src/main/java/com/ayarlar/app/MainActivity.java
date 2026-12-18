@@ -38,6 +38,8 @@ public class MainActivity extends Activity {
         web.setLongClickable(false);
         web.setOnLongClickListener(v -> true);
         web.setHapticFeedbackEnabled(false);
+        // Çoklu dokunuşu (pinch) WebView'e ulaştırma
+        web.setOnTouchListener((v, ev) -> ev.getPointerCount() > 1);
         setContentView(web);
 
         WebSettings s = web.getSettings();
@@ -46,8 +48,11 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(true);
         s.setAllowContentAccess(true);
         s.setTextZoom(100);                    // sistem yazı boyutu tasarımı bozmasın
-        s.setSupportZoom(false);
+        s.setSupportZoom(false);               // yakınlaştırma / uzaklaştırma kapalı
         s.setBuiltInZoomControls(false);
+        s.setDisplayZoomControls(false);
+        s.setUseWideViewPort(true);            // viewport meta (user-scalable=no) geçerli olsun
+        s.setLoadWithOverviewMode(false);
         s.setMediaPlaybackRequiresUserGesture(true);
 
         web.setWebViewClient(new WebViewClient());

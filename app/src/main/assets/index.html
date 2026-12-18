@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Ayarlar</title>
 <style>
 :root{color-scheme:dark;--bg:#0a0a0c;--card:#1a1a1d;--tx:#e8e8ec;--sub:#8c8c96;--acc:#8ab4f8;--dw:#0e0c1a;--btn:#1f3a6e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -103,6 +103,7 @@ body.tablet #tab{display:flex}body.tablet #phone{display:none}
 .er input{padding:9px 10px;font-size:14px}.er .nm{font-weight:500}.rm{color:#e57373;cursor:pointer;padding:6px;font-size:16px}
 .b.fu{min-height:0;cursor:default;background:none}.b.fu i{color:#555}.emp{color:#8a8a96;text-align:center;font-size:14px;line-height:1.6;margin:40px 10px}
 .chip{display:inline-flex;align-items:center;gap:7px;background:#2a2a2e;border:1px solid #38383e;border-radius:16px;padding:4px 12px 4px 4px;font-size:13px;color:#ddd;cursor:pointer}.chip .ai{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;overflow:hidden}.chip .ai svg{width:16px;height:16px}.chip.sel{border-color:#5a7bc0;background:#1f3a6e}
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </style>
 </head>
 <body>
@@ -412,6 +413,10 @@ $("addOk").onclick=function(){var n=$("adN").value.trim();if(!n){toast("Uygulama
 if(erows().some(function(r){return r.querySelector(".nm").value.trim().toLowerCase()==n.toLowerCase()})){toast("Bu uygulama zaten listede");return}
 var m=parse($("adT").value);if(m==null){toast("Geçirilen süreyi girin (örn: 1 sa. 20 dk.)");return}
 var l=$("edList");l.appendChild(eRow(n,m,addImg));$("ovAdd").classList.remove("on");l.lastChild.scrollIntoView({block:"nearest"});toast("Eklendi, kaydetmek için Kaydet’e basın")};
+/* Yakınlaştırma / uzaklaştırmayı kapat */
+document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()})});
+document.addEventListener("wheel",function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});
 tList("");renderTab();
 var sm="";try{sm=localStorage.getItem("ayarlar_mode")||""}catch(e){}
 if(sm=="phone"||sm=="tablet")setMode(sm);else showMode();
