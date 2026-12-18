@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -27,3 +29,11 @@ jobs:
         with:
           name: Ayarlar-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish APK to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk Ayarlar.apk
+          gh release delete latest --cleanup-tag -y || true
+          gh release create latest Ayarlar.apk --target "$GITHUB_SHA" --title "Ayarlar APK" --notes "Son derleme: $GITHUB_SHA" --latest
